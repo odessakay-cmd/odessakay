@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!--  . is class, # is id, and no symbol is tag DON'T FORGET!! CSS goes in the style areas. cause duh -->
+    <head>
+
+        
+        <link rel="stylesheet" href="./portfoliov1.css">
+        <script src="./portfolio1.js" defer></script>
+
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&display=swap" rel="stylesheet">
+        
+    </head>
+    <body>
+        <nav class="nav-bar nav-hidden" aria-label="Main navigation">
+            <button type="button" class="nav-button" data-page="cover">Home</button>
+            <button type="button" class="nav-button" data-page="portfolio">Portfolio</button>
+            <button type="button" class="nav-button" data-page="about">About</button>
+            <button type="button" class="nav-button" data-page="contact">Contact</button>
+        </nav>
+        <div class="background">
+            <img class="topcorner-image" src="https://github.com/odessakay-cmd/odessakay/blob/main/toprightgif.gif?raw=true" alt="top corner image">
+
+            <img class="particle1" src="https://github.com/odessakay-cmd/odessakay/blob/main/balltransp.gif?raw=true" alt="particle 1">
+            
+            <img class="particle2" src="https://github.com/odessakay-cmd/odessakay/blob/main/balltransp2.gif?raw=true" alt="particle 2">
+
+        </div>
+        <div class="cover">
+            <div class="name">
+                <h1 class="regular">Odessa Kay</h1>
+                <button type="button" id="portfolio-button" class="button">A portfolio</button>
+            </div>
+        </div>
+        <div id="portfolio" class="portfolio-section">
+            <h2 class="portfolio-heading">Portfolio</h2>
+            <div class="portfolio-items">
+                <div class="portfolio-item">
+                    <img src="https://github.com/odessakay-cmd/odessakay/blob/main/art.png?raw=true" alt="art & animation">
+                    <h3>Art & Animation</h3>
+                    <button type="button" class="project-button" data-gallery="art">View</button>
+                    <h3 class="project-description">Art and animation is the main focus of most of my work, with a strong emphasis on storytelling and character development.</h3>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://github.com/odessakay-cmd/odessakay/blob/main/graphicdesign.png?raw=true" alt="Graphic design">
+                    <h3>Graphic Design</h3>
+                    <button type="button" class="project-button" data-gallery="graphic">View</button>
+                    <h3 class="project-description">Graphic design is another area I am passionate about, focusing on creating visually appealing and effective designs for various media.</h3>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://github.com/odessakay-cmd/odessakay/blob/main/photography.png?raw=true" alt="Photography & Videography">
+                    <h3>Photography & Videography</h3>
+                    <button type="button" class="project-button" data-gallery="photo">View</button>
+                    <h3 class="project-description">Photography and videography are areas I am also very interested in, capturing moments and telling stories through visual media.</h3>
+                </div>
+            </div>
+        </div>
+        <div id="about" class="info-section" aria-hidden="true">
+            <div class="image-holder">
+                <div class="photo"></div>
+                <h4>•I loooove birdwatching and fishing! Being outdoors is one of my favorite things ever.</h4>
+                <h4>•I have been riding horses since I was quite young, and I am still being coached by the same woman! (Except now I'm an employee!) </h4>
+                <h4>•I am a New Media major, and I also work as a scientific illustrator for uMaine's EPSCoR!</h4>
+            </div>
+            <div class="about-copy">
+                <h2>About the Artist</h2>
+                <p class="about-excerpt">Howdy! My name is Odessa Kay.</p>
+                <div class="about-description">
+                    <h3>    I have been an artist for as long as I can remember. It all started with a couple dots on a page, and an urge to create. Obviously, when I first started drawing, it was simple, mindless creations with no concept of meaning. Luckily, I'm no longer 2 years old, and I am now a conscious human being with the ability to process the existence of different aspects of the world. I'd say that that is a lovely example of character growth.</h3>
+                    <h3>    Every drawing I make now is made with serious thought, even if the thinking occurs while I am creating the piece. Often, my idea will continually change as I create a work, awarding me the identity as someone who does not plan much. My mother has always told me, when I'm stressing over a due artwork or something of the sort, that I need to "just do it, because you always figure it out as you go," and she is quite right. I have a certain way of making it up in the moment that has made me into the person I am today. </h3>
+                    <h3>So, my bit of advice to anyone who's stuck: just do it, because you always figure it out as you go. I will continue to make it up in the moment, as I always have. I will try to plan, and end up making it up anyways. </h3>
+                </div>
+            </div>
+        </div>
+        <div id="contact" class="info-section" aria-hidden="true">
+            <h2>Contact Me</h2>
+            <p>Add</p>
+        </div>
+        <div id="gallery-art" class="gallery-section" aria-hidden="true">
+            <div class="gallery-header">
+                <button type="button" class="gallery-back project-button" data-gallery-back>Back to Portfolio</button>
+                <h2 class="gallery-heading">Art & Animation</h2>
+            </div>
+            <div class="gallery-scroll">
+                <div class="gallery-grid">
+                    <button type="button" class="gallery-image">
+                        <img src="https://github.com/odessakay-cmd/odessakay/blob/main/yus.gif?raw=true" alt="Art piece 1">
+                    </button>
+                    <button type="button" class="gallery-image">
+                        <img src="https://github.com/odessakay-cmd/odessakay/blob/main/veloraoutl9ne.png?raw=true" alt="Art piece 2">
+                    </button>
+                    <button type="button" class="gallery-image">
+                        <img src="https://github.com/odessakay-cmd/odessakay/blob/main/mookie.png?raw=true" alt="Art piece 3">
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="gallery-graphic" class="gallery-section" aria-hidden="true">
+            <div class="gallery-header">
+                <button type="button" class="gallery-back project-button" data-gallery-back>Back to Portfolio</button>
+                <h2 class="gallery-heading">Graphic Design</h2>
+            </div>
+            <div class="gallery-scroll">
+                <div class="gallery-grid">
+                    <button type="button" class="gallery-image">
+                        <img src="https://github.com/odessakay-cmd/odessakay/blob/main/Outofounds.png?raw=true" alt="Graphic design piece 1">
+                    </button>
+                    <button type="button" class="gallery-image">
+                        <img src="https://github.com/odessakay-cmd/odessakay/blob/main/notnowpwincess.png?raw=true" alt="Graphic design piece 2">
+                    </button>
+                    <button type="button" class="gallery-image">
+                        <img src="https://github.com/odessakay-cmd/odessakay/blob/main/fix.png?raw=true" alt="Graphic design piece 3">
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="gallery-photo" class="gallery-section" aria-hidden="true">
+            <div class="gallery-header">
+                <button type="button" class="gallery-back project-button" data-gallery-back>Back to Portfolio</button>
+                <h2 class="gallery-heading">Photography &amp; Videography</h2>
+            </div>
+            <div class="gallery-scroll">
+                <div class="gallery-grid">
+                    <button type="button" class="gallery-image">
+                        <img src="https://github.com/odessakay-cmd/odessakay/blob/main/birds.png?raw=true" alt="Photo piece 1">
+                    </button>
+                    <button type="button" class="gallery-image">
+                        <img src="https://github.com/odessakay-cmd/odessakay/blob/main/squirrel22.png?raw=true" alt="Photo piece 2">
+                    </button>
+                </div>
+            </div>
+        </div>
+            <dialog class="image-dialog">
+                <button type="button" class="dialog-close" aria-label="Close expanded image">&times;</button>
+                <img class="dialog-image" src="" alt="Expanded gallery piece">
+            </dialog>
+        <img class="corner-image" src="https://github.com/odessakay-cmd/odessakay/blob/main/download.gif?raw=true" alt="corner image">
+
+        <main>
+            
+        </main>
+        <footer>
+        </footer>
+    </body>
+</html>
