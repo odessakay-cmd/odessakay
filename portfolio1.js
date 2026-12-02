@@ -1,6 +1,87 @@
 
             document.addEventListener("DOMContentLoaded", () => {
+                
+                window.addEventListener("load", () => {
+                    document.body.classList.add("images-ready");
+                    }, { once: true });
                 const background = document.querySelector(".background");
+                const portfolioButton = document.querySelector("#portfolio-button");
+                const portfolioSection = document.querySelector("#portfolio");
+                const cover = document.querySelector(".cover");
+                const navBar = document.querySelector(".nav-bar");
+                const gallerySections = document.querySelectorAll(".gallery-section");
+                const infoSections = document.querySelectorAll(".info-section");
+                const imageDialog = document.querySelector(".image-dialog");
+                const dialogImage = document.querySelector(".dialog-image");
+                const dialogClose = document.querySelector(".dialog-close");
+
+                function showPage(pageName) {
+                    const showingPortfolio = pageName === "portfolio";
+                    const showingCover = pageName === "cover";
+                    const showingGallery = pageName === "gallery";
+                    cover.classList.toggle("page-hidden", !showingCover);
+                    portfolioSection.classList.toggle("page-active", showingPortfolio);
+                    navBar.classList.toggle("nav-hidden", showingCover);
+                    infoSections.forEach((section) => {
+                        const isSelected = section.id === pageName;
+                        section.classList.toggle("page-active", isSelected);
+                        section.setAttribute("aria-hidden", String(!isSelected));
+                    });
+                    if (!showingGallery) {
+                        gallerySections.forEach((gallery) => {
+                            gallery.classList.remove("page-active");
+                            gallery.setAttribute("aria-hidden", "true");
+                        });
+                    }
+                }
+
+                document.querySelectorAll("[data-page]").forEach((button) => {
+                    button.addEventListener("click", () => {
+                        showPage(button.dataset.page);
+                    });
+                });
+
+                portfolioButton.addEventListener("click", () => {
+                    showPage("portfolio");
+                });
+
+                const galleryNames = {
+                    art: "Art & Animation",
+                    graphic: "Graphic Design",
+                    photo: "Photography & Videography"
+                };
+
+                document.querySelectorAll("[data-gallery]").forEach((button) => {
+                    button.addEventListener("click", () => {
+                        gallerySections.forEach((gallery) => {
+                            gallery.classList.remove("page-active");
+                            gallery.setAttribute("aria-hidden", "true");
+                        });
+                        const selectedGallery =
+                            document.querySelector(`#gallery-${button.dataset.gallery}`);
+                        selectedGallery.classList.add("page-active");
+                        selectedGallery.setAttribute("aria-hidden", "false");
+                        showPage("gallery");
+                    });
+                });
+
+                document.querySelectorAll("[data-gallery-back]").forEach((button) => {
+                    button.addEventListener("click", () => showPage("portfolio"));
+                });
+
+                document.querySelectorAll(".gallery-image").forEach((button) => {
+                    button.addEventListener("click", () => {
+                        const thumbnail = button.querySelector("img");
+                        dialogImage.src = thumbnail.dataset.fullSrc || thumbnail.src;
+                        dialogImage.alt = thumbnail.alt;
+                        imageDialog.showModal();
+                    });
+                });
+
+                dialogClose.addEventListener("click", () => imageDialog.close());
+                imageDialog.addEventListener("click", (event) => {
+                    if (event.target === imageDialog) imageDialog.close();
+                });
                 const particleSources = [
                     document.querySelector(".particle1").src,
                     document.querySelector(".particle2").src
